@@ -31,6 +31,7 @@
     voice: PUB.voice || null,
     song: PUB.song || null,
     songs: Array.isArray(PUB.songs) ? PUB.songs.slice() : [],
+    voices: Array.isArray(PUB.voices) ? PUB.voices.slice() : (PUB.voice ? [{ f: PUB.voice, title: 'فويس نوت' }] : []),
     msg: (PUB.msg && PUB.msg.length) ? PUB.msg.slice() : FALLBACK_MSG.slice(),
     hero: PUB.hero || '',
     endpoint: PUB.endpoint || '',
@@ -49,6 +50,8 @@
       if (o.birth) base.birth = o.birth;
       if (o.photos) base.photos = normPhotos(o.photos);
       if ('voice' in o) base.voice = o.voice || null;
+      if (Array.isArray(o.voices)) base.voices = o.voices;
+      if (Array.isArray(o.songs)) base.songs = o.songs;
       if ('song' in o) base.song = o.song || null;
       if (o.msg && o.msg.length) base.msg = o.msg;
       if (o.hero) base.hero = o.hero;
@@ -60,7 +63,10 @@
     try { localStorage.setItem(KEY, JSON.stringify(CFG)); }
     catch (e) { console.warn('storage full', e); }
   }
-  CFG.audio = CFG.song || (CFG.songs && CFG.songs.length ? CFG.songs[0].f : null);
+  if ((!CFG.songs || !CFG.songs.length) && CFG.song) CFG.songs = [{ f: CFG.song, title: '' }];
+  if ((!CFG.voices || !CFG.voices.length) && CFG.voice) CFG.voices = [{ f: CFG.voice, title: 'فويس نوت' }];
+  CFG.audio = (CFG.songs && CFG.songs.length) ? CFG.songs[0].f : (CFG.song || null);
+  CFG.voice = (CFG.voices && CFG.voices.length) ? CFG.voices[0].f : (CFG.voice || null);
   CFG.date = CFG.birth;
 
   /* ── date selects ── */
@@ -972,27 +978,113 @@
       CFG.photos = []; save(); paintAdminPhotos(); paintStack(); paintAlbum(); paintAlbum();
     });
 
-    /* — الصوتيات — */
-    function readAudio(inputSel, key, nameSel) {
-      $(inputSel).addEventListener('change', function (e) {
-        var f = (e.target.files || [])[0]; if (!f) return;
-        if (f.size > 20 * 1024 * 1024) { alert('الملف كبير — خليه أقل من ٢٠ ميجا.'); return; }
-        var fr = new FileReader();
-        fr.onload = function () {
-          CFG[key] = fr.result;
-          if (key === 'song') CFG.audio = fr.result;
-          save();
-          $(nameSel).textContent = f.name + ' — محتاج تنشر';
-        };
-        fr.readAsDataURL(f);
+    /* — الصوتيات: أغاني وفويسات — */
+    var previewEl = null, previewKey = null;
+    function preview(src, key) {
+      if (!previewEl) previewEl = new Audio();
+      if (previewKey === key && !previewEl.paused) { previewEl.pause(); previewKey = null; paintSongs(); paintVoices(); return; }
+      previewEl.src = src;
+      previewEl.play().catch(function () { alert('مش قادر يشغل الملف ده.'); });
+      previewKey = key;
+      previewEl.onended = function () { previewKey = null; paintSongs(); paintVoices(); };
+      paintSongs(); paintVoices();
+    }
+
+    function audioRow(list, idx, key, container, repaint) {
+      var item = list[idx];
+      var row = document.createElement('div'); row.className = 'arow';
+      var play = document.createElement('button');
+      play.type = 'button'; play.className = 'mini';
+      play.textContent = (previewKey === key + idx && previewEl && !previewEl.paused) ? '❚❚' : '▶';
+      play.addEventListener('click', function () { preview(item.f, key + idx); });
+      var flds = document.createElement('div'); flds.className = 'fields';
+      var posRow = document.createElement('div'); posRow.className = 'pos-row';
+      var lbl = document.createElement('span'); lbl.textContent = 'رقمها:';
+      var pos = document.createElement('input');
+      pos.type = 'number'; pos.min = '1'; pos.max = String(list.length); pos.step = '1';
+      pos.className = 'posin'; pos.value = String(idx + 1);
+      pos.addEventListener('change', function () {
+        var at = list.indexOf(item);
+        if (at < 0) return;
+        var want = parseInt(pos.value, 10);
+        if (!want || want < 1) want = 1;
+        if (want > list.length) want = list.length;
+        want = want - 1;
+        if (want === at) { pos.value = String(at + 1); return; }
+        list.splice(at, 1); list.splice(want, 0, item);
+        save(); repaint();
+      });
+      posRow.appendChild(lbl); posRow.appendChild(pos);
+      var inp = document.createElement('input');
+      inp.type = 'text'; inp.placeholder = 'اسم الأغنية…';
+      inp.value = item.title || '';
+      inp.addEventListener('input', function () { item.title = inp.value; save(); });
+      flds.appendChild(posRow); flds.appendChild(inp);
+      var up = document.createElement('button'); up.type = 'button'; up.className = 'mini'; up.textContent = '↑';
+      up.addEventListener('click', function () {
+        var at = list.indexOf(item); if (at <= 0) return;
+        var x = list[at - 1]; list[at - 1] = list[at]; list[at] = x;
+        save(); repaint();
+      });
+      var dn = document.createElement('button'); dn.type = 'button'; dn.className = 'mini'; dn.textContent = '↓';
+      dn.addEventListener('click', function () {
+        var at = list.indexOf(item); if (at < 0 || at >= list.length - 1) return;
+        var x = list[at + 1]; list[at + 1] = list[at]; list[at] = x;
+        save(); repaint();
+      });
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.textContent = '×';
+      del.addEventListener('click', function () {
+        if (!confirm('متأكد إنك عايز تمسح ده؟')) return;
+        var at = list.indexOf(item); if (at < 0) return;
+        list.splice(at, 1);
+        if (previewKey === key + idx) { if (previewEl) previewEl.pause(); previewKey = null; }
+        save(); repaint();
+      });
+      row.appendChild(play); row.appendChild(flds); row.appendChild(up); row.appendChild(dn); row.appendChild(del);
+      container.appendChild(row);
+    }
+
+    function paintSongs() {
+      var box = $('#adminSongs'); if (!box) return;
+      box.innerHTML = '';
+      if (!CFG.songs.length) { box.innerHTML = '<p class="admin-note">مفيش أغاني مرفوعة — بيشتغل صوت هادي متولّد من المتصفح.</p>'; return; }
+      CFG.songs.forEach(function (x, i) { audioRow(CFG.songs, i, 's', box, function () { paintSongs(); CFG.audio = CFG.songs.length ? CFG.songs[0].f : null; }); });
+    }
+    function paintVoices() {
+      var box = $('#adminVoices'); if (!box) return;
+      box.innerHTML = '';
+      if (!CFG.voices.length) { box.innerHTML = '<p class="admin-note">مفيش فويس نوت مرفوع.</p>'; return; }
+      CFG.voices.forEach(function (x, i) { audioRow(CFG.voices, i, 'v', box, function () { paintVoices(); CFG.voice = CFG.voices.length ? CFG.voices[0].f : null; }); });
+    }
+
+    function addAudio(inputSel, list, repaint) {
+      var el = $(inputSel);
+      if (!el) return;
+      el.addEventListener('change', function (e) {
+        var files = Array.prototype.slice.call(e.target.files || []);
+        files.forEach(function (f) {
+          if (f.size > 20 * 1024 * 1024) { alert('الملف «' + f.name + '» أكبر من ٢٠ ميجا — صغّره الأول.'); return; }
+          var fr = new FileReader();
+          fr.onload = function () {
+            list.push({ f: fr.result, title: f.name.replace(/\.[a-z0-9]+$/i, ''), pending: true });
+            save(); repaint();
+          };
+          fr.readAsDataURL(f);
+        });
+        e.target.value = '';
       });
     }
-    readAudio('#audioInput', 'song', '#audioName');
-    readAudio('#voiceInput', 'voice', '#voiceName');
-    if (CFG.song) $('#audioName').textContent = CFG.song.indexOf('data:') === 0 ? 'ملف جديد — محتاج تنشر' : CFG.song.split('/').pop();
-    if (CFG.voice) $('#voiceName').textContent = CFG.voice.indexOf('data:') === 0 ? 'ملف جديد — محتاج تنشر' : CFG.voice.split('/').pop();
-    $('#clearAudio').addEventListener('click', function () { CFG.song = null; CFG.audio = null; save(); $('#audioName').textContent = 'مفيش أغنية مرفوعة'; });
-    $('#clearVoice').addEventListener('click', function () { CFG.voice = null; save(); $('#voiceName').textContent = 'مفيش فويس نوت مرفوع'; });
+    addAudio('#audioInput', CFG.songs, paintSongs);
+    addAudio('#voiceInput', CFG.voices, paintVoices);
+    paintSongs(); paintVoices();
+    $('#clearAudio').addEventListener('click', function () {
+      if (!confirm('تمسح كل الأغاني؟')) return;
+      CFG.songs = []; CFG.audio = null; save(); paintSongs();
+    });
+    $('#clearVoice').addEventListener('click', function () {
+      if (!confirm('تمسح كل الفويسات؟')) return;
+      CFG.voices = []; CFG.voice = null; save(); paintVoices();
+    });
 
     /* — الكلام — */
     $('#msgInput').value = CFG.msg.join('\n');
@@ -1107,8 +1199,10 @@
         photos: CFG.photos.map(function (p) {
           return p.f ? { f: p.f, iv: p.iv, note: p.note || '' } : { src: p.src, note: p.note || '' };
         }),
-        voice: CFG.voice || '',
-        song: CFG.song || '',
+        voice: (CFG.voices[0] && CFG.voices[0].f) || CFG.voice || '',
+        song: (CFG.songs[0] && CFG.songs[0].f) || CFG.song || '',
+        songs: CFG.songs.map(function (x) { return { f: x.f, title: x.title || '' }; }),
+        voices: CFG.voices.map(function (x) { return { f: x.f, title: x.title || '' }; }),
         msg: CFG.msg
       };
       return '/* TIYAN · إعدادات الموقع */\nwindow.TIYAN_CONFIG = ' + JSON.stringify(o, null, 2) + ';\n';
@@ -1188,22 +1282,26 @@
           steps.push({ kind: 'photo', item: p, path: 'img/u/p' + ts + '-' + (i + 1) + '.' + extOf(p.src, 'jpg') });
         }
       });
-      if (CFG.voice && CFG.voice.indexOf('data:') === 0) steps.push({ kind: 'voice', path: 'audio/voice-' + ts + '.' + extOf(CFG.voice, 'mp3') });
-      if (CFG.song && CFG.song.indexOf('data:') === 0) steps.push({ kind: 'song', path: 'audio/song-' + ts + '.' + extOf(CFG.song, 'mp3') });
+      CFG.voices.forEach(function (v, i) {
+        if (v.f && v.f.indexOf('data:') === 0) steps.push({ kind: 'voice', item: v, path: 'audio/voice-' + ts + '-' + (i + 1) + '.' + extOf(v.f, 'mp3') });
+      });
+      CFG.songs.forEach(function (sg, i) {
+        if (sg.f && sg.f.indexOf('data:') === 0) steps.push({ kind: 'song', item: sg, path: 'audio/song-' + ts + '-' + (i + 1) + '.' + extOf(sg.f, 'mp3') });
+      });
 
       var done = 0;
       function step() {
         if (done >= steps.length) return pushConfig();
         var s2 = steps[done];
-        var src = s2.kind === 'photo' ? s2.item.src : (s2.kind === 'voice' ? CFG.voice : CFG.song);
+        var src = s2.kind === 'photo' ? s2.item.src : (s2.item ? s2.item.f : null);
         var b64 = s2.kind === 'encphoto' ? s2.item.enc : dataUrlToB64(src);
         st.textContent = 'بيرفع ' + (done + 1) + ' من ' + (steps.length + 1) + '…';
         return putFile(tok, owner, repo, branch, s2.path, b64, 'upload ' + s2.path)
           .then(function () {
             if (s2.kind === 'encphoto') { s2.item.f = s2.path; delete s2.item.enc; delete s2.item.pending; }
             if (s2.kind === 'photo') { s2.item.src = s2.path; delete s2.item.pending; }
-            if (s2.kind === 'voice') CFG.voice = s2.path;
-            if (s2.kind === 'song') { CFG.song = s2.path; CFG.audio = s2.path; }
+            if (s2.kind === 'voice') { s2.item.f = s2.path; delete s2.item.pending; CFG.voice = (CFG.voices[0] && CFG.voices[0].f) || s2.path; }
+            if (s2.kind === 'song') { s2.item.f = s2.path; delete s2.item.pending; CFG.audio = (CFG.songs[0] && CFG.songs[0].f) || s2.path; }
             save();
             done++;
             return step();
@@ -1216,7 +1314,7 @@
             localStorage.removeItem(KEY);
             st.className = 'pub-status is-ok';
             st.innerHTML = 'اتنشر ✓ — الموقع بيتحدث في خلال دقيقة: <b>https://' + owner + '.github.io/' + repo + '/</b>';
-            paintAdminPhotos();
+            paintAdminPhotos(); paintSongs(); paintVoices();
           });
       }
       step().catch(function (e) {

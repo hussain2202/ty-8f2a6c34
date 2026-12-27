@@ -237,16 +237,16 @@
   </div>
 
   <div class="pane" id="t-music">
-    <p class="admin-note">الأغنية اللي بتشتغل مع زرار الموسيقى. لحد ما ترفعيها، بيشتغل صوت هادي متولّد من المتصفح.</p>
-    <label class="drop"><input type="file" id="audioInput" accept="audio/*" hidden><span>ارفعي الأغنية</span></label>
-    <p class="admin-file" id="audioName">مفيش أغنية مرفوعة</p>
-    <button class="btn btn-ghost btn-sm" id="clearAudio" type="button">مسح الأغنية</button>
+    <p class="admin-note">الأغاني اللي بتشتغل بالترتيب مع الصور. ارفع أكتر من واحدة، وكل واحدة ليها رقمها — والموقع بيشغلهم ورا بعض.</p>
+    <label class="drop"><input type="file" id="audioInput" accept="audio/*" multiple hidden><span>ارفع أغنية / أغاني</span></label>
+    <div class="admin-grid" id="adminSongs"></div>
+    <button class="btn btn-ghost btn-sm" id="clearAudio" type="button">مسح كل الأغاني</button>
 
     <hr class="admin-hr">
-    <p class="admin-note">الفويس نوت — هو اللي بيشتغل بعد السلايدر، ولما يخلص تظهر الصور.</p>
-    <label class="drop"><input type="file" id="voiceInput" accept="audio/*" hidden><span>ارفعي الفويس نوت</span></label>
-    <p class="admin-file" id="voiceName">مفيش فويس نوت مرفوع</p>
-    <button class="btn btn-ghost btn-sm" id="clearVoice" type="button">مسح الفويس نوت</button>
+    <p class="admin-note">الفويس نوت — هو اللي بيشتغل بعد السلايدر، ولما يخلص تظهر الصور. تقدر ترفع أكتر من واحد، والموقع بيشغل اللي رقمه 1.</p>
+    <label class="drop"><input type="file" id="voiceInput" accept="audio/*" multiple hidden><span>ارفع فويس نوت</span></label>
+    <div class="admin-grid" id="adminVoices"></div>
+    <button class="btn btn-ghost btn-sm" id="clearVoice" type="button">مسح كل الفويسات</button>
   </div>
 
   <div class="pane" id="t-msg">
