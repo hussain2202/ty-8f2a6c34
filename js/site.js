@@ -37,7 +37,8 @@
     endpoint: PUB.endpoint || '',
     whatsapp: PUB.whatsapp || '',
     replyMsg: PUB.replyMsg || '',
-    vault: PUB.vault || {}
+    vault: PUB.vault || {},
+    contentV: PUB.contentV || 0
   };
 
   var CFG = load();
@@ -56,6 +57,23 @@
       if (o.msg && o.msg.length) base.msg = o.msg;
       if (o.hero) base.hero = o.hero;
       if (o.endpoint != null) base.endpoint = o.endpoint;
+      /* لو الموقع اتنشر بصور/كابشنز أحدث: ناخد كلام الصور الجديد وترتيبها بالملفات */
+      if (base.contentV && o.contentV !== base.contentV && Array.isArray(base.photos) && base.photos.length) {
+        var byFile = {};
+        base.photos.forEach(function (p) { if (p.f) byFile[p.f] = p; });
+        var merged = [];
+        (o.photos || []).forEach(function (p) {
+          var src = byFile[p.f];
+          if (src) merged.push({ f: src.f, iv: src.iv, note: src.note || '', src: src.src });
+          else merged.push(p);
+        });
+        base.photos.forEach(function (p) {
+          var has = merged.some(function (m) { return m.f === p.f; });
+          if (!has) merged.push(p);
+        });
+        base.photos = merged;
+        base.contentV = base.contentV;
+      }
       return base;
     } catch (e) { return base; }
   }

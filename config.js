@@ -88,6 +88,7 @@ window.TIYAN_CONFIG = {
   ],
   "voice": "audio/voice.mp3",
   "song": "",
+  "contentV": 2,
   "songs": [
     {"f": "audio/song1.mp3", "title": "كل سنة", "artist": "محمود العسيلي"},
     {"f": "audio/song2.mp3", "title": "لما حبيبتي هتكبر", "artist": "أحمد حلمي"},
