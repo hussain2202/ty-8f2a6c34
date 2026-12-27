@@ -454,7 +454,7 @@ body::before{
 .sec-shots .ph-in{transition:transform .85s cubic-bezier(.3,.9,.3,1)}
 .sec-shots .stack .ph .face.back{
   background:#F4E7D2;border:0;display:grid;place-items:center;align-content:center;
-  gap:12px;text-align:center;padding:34px 26px;
+  gap:12px;text-align:center;padding:34px 64px;
 }
 .sec-shots .stack .ph .face.back .bk-mark{color:#D9B36A;font-size:28px;opacity:1;margin:0 0 10px}
 .sec-shots .stack .ph .face.back .bk-txt{
