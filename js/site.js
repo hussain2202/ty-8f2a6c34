@@ -1075,21 +1075,122 @@
       CFG.voices.forEach(function (x, i) { audioRow(CFG.voices, i, 'v', box, function () { paintVoices(); CFG.voice = CFG.voices.length ? CFG.voices[0].f : null; }); });
     }
 
+    /* تحويل أي صوت/فيديو لـ mp3 جوه المتصفح (WebAudio + lamejs) */
+    function floatTo16(f32) {
+      var out = new Int16Array(f32.length);
+      for (var i = 0; i < f32.length; i++) {
+        var v = Math.max(-1, Math.min(1, f32[i]));
+        out[i] = v < 0 ? v * 0x8000 : v * 0x7FFF;
+      }
+      return out;
+    }
+    function encodeMp3(ab) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return Promise.reject(new Error('المتصفح مش بيدعم التحويل'));
+      var ctx = new AC();
+      function decoded(audio) {
+        var sr = audio.sampleRate;
+        var ch = Math.min(2, audio.numberOfChannels || 1);
+        var work = audio;
+        if (sr > 48000) {
+          var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+          var target = 44100;
+          var off = new OAC(ch, Math.ceil(audio.duration * target), target);
+          var src = off.createBufferSource();
+          src.buffer = audio; src.connect(off.destination); src.start(0);
+          return off.startRendering().then(function (r) { return { buf: r, rate: target }; });
+        }
+        return Promise.resolve({ buf: work, rate: sr, ch: ch });
+      }
+      var p = new Promise(function (res, rej) {
+        var r = ctx.decodeAudioData(ab, function (a) { res(a); }, function () { rej(new Error('الملف ده مش مقروء في المتصفح — جرّب mp4 أو mp3')); });
+        if (r && r.then) r.then(res, function () { rej(new Error('الملف ده مش مقروء في المتصفح — جرّب mp4 أو mp3')); });
+      });
+      return p.then(decoded).then(function (o) {
+        if (!window.lamejs) throw new Error('محوّل الصوت مش محمّل');
+        var buf = o.buf, rate = o.rate;
+        var ch = Math.min(2, buf.numberOfChannels || 1);
+        var enc = new lamejs.Mp3Encoder(ch, rate, 128);
+        var L = buf.getChannelData(0);
+        var R = ch > 1 ? buf.getChannelData(1) : null;
+        var n = 1152, parts = [];
+        for (var i = 0; i < L.length; i += n) {
+          var l = floatTo16(L.subarray(i, i + n));
+          var out;
+          if (ch > 1) {
+            var rr = floatTo16(R.subarray(i, i + n));
+            out = enc.encodeBuffer(l, rr);
+          } else {
+            out = enc.encodeBuffer(l);
+          }
+          if (out.length) parts.push(new Int8Array(out));
+        }
+        var tail = enc.flush();
+        if (tail.length) parts.push(new Int8Array(tail));
+        var total = parts.reduce(function (a, b2) { return a + b2.length; }, 0);
+        var bytes = new Uint8Array(total), pos = 0;
+        parts.forEach(function (pa) { bytes.set(new Uint8Array(pa.buffer), pos); pos += pa.length; });
+        try { ctx.close(); } catch (e) {}
+        return new Blob([bytes], { type: 'audio/mpeg' });
+      });
+    }
+    function blobToDataUrl(b) {
+      return new Promise(function (res, rej) {
+        var fr = new FileReader();
+        fr.onload = function () { res(fr.result); };
+        fr.onerror = function () { rej(new Error('مش قادر أجهّز الملف')); };
+        fr.readAsDataURL(b);
+      });
+    }
+    function isMp3(f) {
+      return /^audio\/(mpeg|mp3)$/i.test(f.type || '') || /\.mp3$/i.test(f.name || '');
+    }
     function addAudio(inputSel, list, repaint) {
       var el = $(inputSel);
       if (!el) return;
+      var box = el.parentNode;
+      var st = box.querySelector('.conv-note');
+      if (!st) {
+        st = document.createElement('p');
+        st.className = 'admin-note conv-note';
+        st.hidden = true;
+        box.appendChild(st);
+      }
+      function say(t) { st.hidden = !t; st.textContent = t || ''; }
       el.addEventListener('change', function (e) {
         var files = Array.prototype.slice.call(e.target.files || []);
-        files.forEach(function (f) {
-          if (f.size > 20 * 1024 * 1024) { alert('الملف «' + f.name + '» أكبر من ٢٠ ميجا — صغّره الأول.'); return; }
-          var fr = new FileReader();
-          fr.onload = function () {
-            list.push({ f: fr.result, title: f.name.replace(/\.[a-z0-9]+$/i, ''), pending: true });
-            save(); repaint();
-          };
-          fr.readAsDataURL(f);
-        });
         e.target.value = '';
+        var chain = Promise.resolve();
+        files.forEach(function (f) {
+          chain = chain.then(function () {
+            var title = f.name.replace(/\.[a-z0-9]+$/i, '');
+            if (f.size > 25 * 1024 * 1024) {
+              say('«' + f.name + '» أكبر من ٢٥ ميجا — قصّره الأول.');
+              return;
+            }
+            if (isMp3(f)) {
+              return new Promise(function (res) {
+                var fr = new FileReader();
+                fr.onload = function () { res(fr.result); };
+                fr.onerror = function () { say('مش قادر أقرا «' + f.name + '»'); res(null); };
+                fr.readAsDataURL(f);
+              }).then(function (u) {
+                if (!u) return;
+                list.push({ f: u, title: title, pending: true });
+                save(); repaint(); say('');
+              });
+            }
+            say('بيحوّل «' + f.name + '» لـ mp3… استنى شوية');
+            return f.arrayBuffer().then(encodeMp3).then(blobToDataUrl).then(function (u) {
+              list.push({ f: u, title: title, pending: true });
+              save(); repaint(); say('اتحوّل لـ mp3 ✓ — «' + title + '»');
+              setTimeout(function () { say(''); }, 2500);
+            }).catch(function (err) {
+              say('مش عارف أحوّل «' + f.name + '»: ' + (err && err.message ? err.message : 'خطأ'));
+            });
+          });
+        });
+        chain.then(function () { e.target.value = ''; });
       });
     }
     addAudio('#audioInput', CFG.songs, paintSongs);
