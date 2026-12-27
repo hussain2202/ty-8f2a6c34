@@ -563,16 +563,17 @@ body::before{
 #envOv.opened .envelope .flap{transform:rotateX(180deg)}
 .envelope .sig{position:absolute;bottom:12px;left:0;right:0;text-align:center;
   font-family:var(--ar);font-size:14px;color:rgba(255,255,255,.9)}
-.letter{position:absolute;left:50%;top:24px;width:300px;background:#fffaf4;border-radius:10px;
-  padding:24px 18px 22px;box-shadow:0 20px 44px rgba(10,0,6,.45);
+.letter{position:absolute;left:50%;top:24px;width:min(92vw,368px);box-sizing:border-box;background:#fffaf4;border-radius:10px;
+  padding:22px 22px 20px;box-shadow:0 20px 44px rgba(10,0,6,.45);
   transform:translate(-50%,60px) rotate(-3deg);opacity:0;
   transition:transform .9s cubic-bezier(.3,.9,.3,1),opacity .5s;min-height:250px;
   display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 #envOv.opened .letter{transform:translate(-50%,-24px) rotate(-1.5deg);opacity:1}
 .letter .seal{width:26px;height:26px;border-radius:50%;background:var(--gold);display:grid;place-items:center;
   font-size:12px;color:#3D0020}
-.letter p{margin:0;font-family:var(--ar);font-size:10.6px;line-height:1.58;color:#5a0a30;
-  min-height:90px;white-space:pre-line;max-height:56vh;overflow-y:auto;scrollbar-width:none}
+.letter p{margin:0;width:100%;box-sizing:border-box;font-family:var(--ar);font-size:12.5px;line-height:1.55;color:#5a0a30;
+  min-height:90px;white-space:pre-line;max-height:56vh;overflow-y:auto;scrollbar-width:none;
+  text-align:right;direction:rtl;overflow-wrap:break-word;word-break:normal;hyphens:none;text-wrap:pretty}
 .letter p::-webkit-scrollbar{display:none}
 .letter .sig{font-family:var(--ar);font-size:14px;color:#7d1240;opacity:0;transition:opacity .5s}
 #envOv.signed .letter .sig{opacity:1}
