@@ -612,7 +612,7 @@
     var el = $('#letterText');
     if (!el) return;
     var full = (CFG.msg || []).join('\n');
-    var per = full.length > 400 ? 10 : 16;   /* حرف حرف — أهدى شوية من الأول */
+    var per = 32;                            /* حرف حرف — بطيء وهادي زي اللي بيكتب بإيده */
     var i = 0, acc = '';
     el.textContent = '';
     function step() {
@@ -621,8 +621,8 @@
       var ch = full.charAt(i++);
       acc += ch;
       el.textContent = acc;
-      var wait = per + Math.random() * 5;
-      if (ch === '\n') wait += (i < full.length && full.charAt(i) === '\n') ? 260 : 140;
+      var wait = per + Math.random() * 6;
+      if (ch === '\n') wait += (i < full.length && full.charAt(i) === '\n') ? 480 : 220;
       setTimeout(step, wait);
     }
     step();
