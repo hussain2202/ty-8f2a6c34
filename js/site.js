@@ -611,26 +611,19 @@
     if (typed) return; typed = true;
     var el = $('#letterText');
     if (!el) return;
-    var lines = CFG.msg || [];
-    var total = lines.join('\n').length;
-    var per = total > 400 ? 9 : 16;
-    var li = 0, ci = 0, acc = '';
+    var full = (CFG.msg || []).join('\n');
+    var per = full.length > 400 ? 11 : 16;   /* حرف حرف — أهدى شوية من الأول */
+    var i = 0, acc = '';
     el.textContent = '';
     function step() {
       if (letterFilled) return;
-      if (li >= lines.length) { envOv.classList.add('signed'); return; }
-      var line = lines[li];
-      if (ci < line.length) {
-        acc += line.charAt(ci++);
-        el.textContent = acc;
-        setTimeout(step, per + Math.random() * 7);
-      } else {
-        if (li < lines.length - 1) acc += '\n';
-        el.textContent = acc;
-        var pause = line === '' ? 300 : 190;
-        li++; ci = 0;
-        setTimeout(step, pause);
-      }
+      if (i >= full.length) { envOv.classList.add('signed'); return; }
+      var ch = full.charAt(i++);
+      acc += ch;
+      el.textContent = acc;
+      var wait = per + Math.random() * 5;
+      if (ch === '\n') wait += (i < full.length && full.charAt(i) === '\n') ? 260 : 140;
+      setTimeout(step, wait);
     }
     step();
   }
