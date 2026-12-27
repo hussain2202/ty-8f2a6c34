@@ -611,14 +611,28 @@
     if (typed) return; typed = true;
     var el = $('#letterText');
     if (!el) return;
-    var full = CFG.msg.join('\n');
-    var i = 0;
-    (function tick() {
+    var lines = CFG.msg || [];
+    var total = lines.join('\n').length;
+    var per = total > 400 ? 9 : 16;
+    var li = 0, ci = 0, acc = '';
+    el.textContent = '';
+    function step() {
       if (letterFilled) return;
-      el.textContent = full.slice(0, i++);
-      if (i <= full.length) setTimeout(tick, full.length > 400 ? 5 : 16);
-      else envOv.classList.add('signed');
-    })();
+      if (li >= lines.length) { envOv.classList.add('signed'); return; }
+      var line = lines[li];
+      if (ci < line.length) {
+        acc += line.charAt(ci++);
+        el.textContent = acc;
+        setTimeout(step, per + Math.random() * 7);
+      } else {
+        if (li < lines.length - 1) acc += '\n';
+        el.textContent = acc;
+        var pause = line === '' ? 300 : 190;
+        li++; ci = 0;
+        setTimeout(step, pause);
+      }
+    }
+    step();
   }
 
   function openEnv() {
