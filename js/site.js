@@ -800,6 +800,22 @@
       });
     });
 
+    /* — طابور فك التشفير: 3 صور بالكتير في نفس الوقت — */
+    var admQueue = [], admBusy = 0;
+    function admPump() {
+      while (admBusy < 3 && admQueue.length) {
+        (function (job) {
+          admBusy++;
+          Promise.resolve().then(job.fn).then(function (v) {
+            admBusy--; job.resolve(v); setTimeout(admPump, 40);
+          }, function () { admBusy--; job.resolve(null); setTimeout(admPump, 40); });
+        })(admQueue.shift());
+      }
+    }
+    function admQ(fn) {
+      return new Promise(function (resolve) { admQueue.push({ fn: fn, resolve: resolve }); admPump(); });
+    }
+
     /* — الصور — */
     function paintAdminPhotos() {
       var g = $('#adminPhotos'); g.innerHTML = '';
@@ -816,11 +832,21 @@
           th.classList.add('is-lock');
           th.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg>';
           if (p.f && V) {
-            V.src(p, 'adm' + i).then(function (u) {
-              if (!u) return;
-              th.classList.remove('is-lock'); th.innerHTML = '';
-              var i2 = document.createElement('img'); i2.src = u; th.appendChild(i2);
-            });
+            (function (cell, idx) {
+              function load() {
+                admQ(function () { return V.src(CFG.photos[idx], 'adm' + idx); }).then(function (u) {
+                  if (!u) return;
+                  cell.classList.remove('is-lock'); cell.innerHTML = '';
+                  var im2 = document.createElement('img'); im2.src = u; cell.appendChild(im2);
+                });
+              }
+              if ('IntersectionObserver' in window) {
+                var ob = new IntersectionObserver(function (es) {
+                  es.forEach(function (e) { if (e.isIntersecting) { ob.disconnect(); load(); } });
+                }, { rootMargin: '140px' });
+                ob.observe(cell);
+              } else { load(); }
+            })(th, i);
           }
         }
         var flds = document.createElement('div'); flds.className = 'fields';

@@ -303,20 +303,22 @@ body::before{
 /* ── admin ── */
 .admin{
   position:relative;z-index:3;max-width:560px;margin:0 auto;padding:26px 18px 70px;
-  font-family:var(--ar);
+  font-family:var(--ar);opacity:1;
+  background:radial-gradient(120% 80% at 50% 0%,#3D0020 0%,#1B0309 60%,#0B0206 100%);
+  min-height:100vh;
 }
 .admin-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
 .admin-head h1{margin:0;font-size:21px;color:var(--gold-2)}
 .admin-exit{font-size:13px;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:999px}
 .tabs{display:flex;gap:8px;overflow:auto;padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,.07)}
 .tab{
-  flex:0 0 auto;font-family:var(--ar);font-size:12.5px;font-weight:600;color:var(--ink-2);
+  flex:0 0 auto;font-family:var(--ar);font-size:12.5px;font-weight:600;color:rgba(247,233,222,.82);
   background:transparent;border:1px solid transparent;border-radius:999px;padding:8px 12px;cursor:pointer;
 }
 .tab.is-on{color:#1A050C;background:var(--gold);border-color:var(--gold)}
 .pane{display:none}
 .pane.is-on{display:block}
-.admin-note{font-size:13px;color:var(--ink-3);margin:0 0 14px;line-height:1.8}
+.admin-note{font-size:13px;color:rgba(247,233,222,.66);margin:0 0 14px;line-height:1.8}
 .drop{
   display:grid;place-items:center;height:96px;border-radius:18px;
   border:1px dashed rgba(217,179,106,.4);background:rgba(255,255,255,.03);
@@ -340,7 +342,7 @@ body::before{
   width:100%;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.3);
   color:var(--ink);font-family:var(--ar);font-size:15px;padding:14px;line-height:1.9;outline:none;
 }
-.admin-file{font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
+.admin-file{font-size:12.5px;color:rgba(247,233,222,.6);margin:0 0 12px}
 .admin-ok{font-size:13px;color:#8BE3A8;margin:8px 0 0}
 .admin .date-row{justify-content:flex-start;margin-bottom:16px}
 .admin .fld{max-width:120px}
