@@ -466,13 +466,11 @@
     stack.addEventListener('pointerup', function (e) {
       if (!on) return; on = false;
       var dx = e.clientX - sx, dy = e.clientY - sy;
-      /* سحب أفقي = قلب الكارت (زي الشبكة)، التنقل بالأسهم */
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      /* سحب أفقي = تنقّل بين الصور (القلب بالدوسة بس) */
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
         var cards = $$('.ph', stack);
-        if (cards[active]) {
-          cards[active].dataset.moved = '1';
-          cards[active].classList.toggle('is-flipped');
-        }
+        if (cards[active]) cards[active].dataset.moved = '1';
+        go(dx < 0 ? 1 : -1);
       }
     });
   })();
@@ -541,15 +539,6 @@
       card.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
       });
-
-      var sx = 0, sy = 0, on = false;
-      card.addEventListener('pointerdown', function (e) { on = true; sx = e.clientX; sy = e.clientY; });
-      card.addEventListener('pointerup', function (e) {
-        if (!on) return; on = false;
-        var dx = e.clientX - sx, dy = e.clientY - sy;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { card.dataset.moved = '1'; toggle(); }
-      });
-      card.addEventListener('pointercancel', function () { on = false; });
 
       albumEl.appendChild(card);
     });
