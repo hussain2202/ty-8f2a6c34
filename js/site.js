@@ -30,6 +30,7 @@
     photos: normPhotos(PUB.photos),
     voice: PUB.voice || null,
     song: PUB.song || null,
+    songs: Array.isArray(PUB.songs) ? PUB.songs.slice() : [],
     msg: (PUB.msg && PUB.msg.length) ? PUB.msg.slice() : FALLBACK_MSG.slice(),
     hero: PUB.hero || '',
     endpoint: PUB.endpoint || '',
@@ -59,7 +60,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(CFG)); }
     catch (e) { console.warn('storage full', e); }
   }
-  CFG.audio = CFG.song || null;
+  CFG.audio = CFG.song || (CFG.songs && CFG.songs.length ? CFG.songs[0].f : null);
   CFG.date = CFG.birth;
 
   /* ── date selects ── */
@@ -760,10 +761,33 @@
     return { master: master, oscs: oscs };
   }
   var padNode = null;
+  var songList = [], songIdx = 0;
+  function songsNow() {
+    if (CFG.songs && CFG.songs.length) return CFG.songs;
+    return CFG.audio ? [{ f: CFG.audio }] : [];
+  }
+  function playSong() {
+    songList = songsNow();
+    if (!songList.length) return false;
+    if (songIdx >= songList.length) songIdx = 0;
+    if (!audioEl) {
+      audioEl = new Audio();
+      audioEl.preload = 'auto';
+      audioEl.addEventListener('ended', function () {
+        songIdx = (songIdx + 1) % songList.length;
+        audioEl.src = songList[songIdx].f;
+        audioEl.play().catch(function () {});
+      });
+    }
+    var want = songList[songIdx].f;
+    if (audioEl.getAttribute('src') !== want) audioEl.src = want;
+    audioEl.play().catch(function () {});
+    return true;
+  }
   function startMusic() {
-    if (CFG.audio) {
-      if (!audioEl) { audioEl = new Audio(CFG.audio); audioEl.loop = true; }
-      audioEl.play().catch(function () {});
+    if (vEl && !vEl.paused) vEl.pause();
+    if (playSong()) {
+      /* الأغاني بتشتغل بالترتيب */
     } else {
       if (!padNode) padNode = pad();
       if (actx.state === 'suspended') actx.resume();
@@ -774,7 +798,7 @@
     musicBtn.setAttribute('aria-pressed', 'true');
   }
   function stopMusic() {
-    if (CFG.audio && audioEl) audioEl.pause();
+    if (audioEl) audioEl.pause();
     if (padNode && actx) padNode.master.gain.setTargetAtTime(0, actx.currentTime, 0.4);
     musicBtn.classList.remove('is-on');
     musicBtn.setAttribute('aria-pressed', 'false');
@@ -1294,6 +1318,9 @@
     },
     click: function (sel) { var el = $(sel); if (el) el.click(); },
     typeLetter: typeLetter,
+    nowPlaying: function () {
+      return audioEl ? { src: audioEl.currentSrc || audioEl.src, paused: audioEl.paused, idx: songIdx, count: songList.length } : null;
+    },
     tail: function () { revealTail(); },
     openEnv: openEnv,
     fillLetter: function () {
