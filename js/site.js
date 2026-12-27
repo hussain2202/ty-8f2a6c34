@@ -352,7 +352,7 @@
   function warmStack(i) {
     var im = stackImgs[i], item = LIST[i];
     if (!im || !item || !item.f || im.dataset.on === '1' || !V) return;
-    V.src(item, 's' + i).then(function (u) {
+    V.src(item, 's:' + (item.f || item.enc || i)).then(function (u) {
       if (!u) return;
       im.src = u; im.dataset.on = '1'; im.classList.remove('is-enc');
     });
@@ -858,7 +858,7 @@
           if (p.f && V) {
             (function (cell, idx) {
               function load() {
-                admQ(function () { return V.src(CFG.photos[idx], 'adm' + idx); }).then(function (u) {
+                admQ(function () { return V.src(CFG.photos[idx], 'adm:' + (CFG.photos[idx].f || CFG.photos[idx].enc || idx)); }).then(function (u) {
                   if (!u) return;
                   cell.classList.remove('is-lock'); cell.innerHTML = '';
                   var im2 = document.createElement('img'); im2.src = u; cell.appendChild(im2);
@@ -881,22 +881,40 @@
         flds.appendChild(inp);
         var up = document.createElement('button'); up.type = 'button'; up.className = 'mini'; up.textContent = '↑';
         up.addEventListener('click', function () {
-          if (i === 0) return;
-          var t2 = CFG.photos[i - 1]; CFG.photos[i - 1] = CFG.photos[i]; CFG.photos[i] = t2;
+          var at = CFG.photos.indexOf(p);
+          if (at <= 0) return;
+          var t2 = CFG.photos[at - 1]; CFG.photos[at - 1] = CFG.photos[at]; CFG.photos[at] = t2;
+          if (V && V.releaseAll) V.releaseAll();
           save(); paintAdminPhotos(); paintStack(); paintAlbum();
         });
         var dn = document.createElement('button'); dn.type = 'button'; dn.className = 'mini'; dn.textContent = '↓';
         dn.addEventListener('click', function () {
-          if (i >= CFG.photos.length - 1) return;
-          var t3 = CFG.photos[i + 1]; CFG.photos[i + 1] = CFG.photos[i]; CFG.photos[i] = t3;
+          var at2 = CFG.photos.indexOf(p);
+          if (at2 < 0 || at2 >= CFG.photos.length - 1) return;
+          var t3 = CFG.photos[at2 + 1]; CFG.photos[at2 + 1] = CFG.photos[at2]; CFG.photos[at2] = t3;
+          if (V && V.releaseAll) V.releaseAll();
           save(); paintAdminPhotos(); paintStack(); paintAlbum();
         });
         var del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.textContent = '×';
-        del.addEventListener('click', function () { CFG.photos.splice(i, 1); save(); paintAdminPhotos(); paintStack(); paintAlbum(); });
+        del.addEventListener('click', function () {
+          var at = CFG.photos.indexOf(p);
+          if (at < 0) at = i;
+          if (!confirm('متأكد إنك عايز تمسح الصورة دي؟')) return;
+          CFG.photos.splice(at, 1);
+          if (V && V.releaseAll) V.releaseAll();
+          save(); paintAdminPhotos(); paintStack(); paintAlbum();
+        });
         row.appendChild(th); row.appendChild(flds); row.appendChild(up); row.appendChild(dn); row.appendChild(del);
         g.appendChild(row);
       });
     }
+    var restoreBtn = $('#restorePhotos');
+    if (restoreBtn) restoreBtn.addEventListener('click', function () {
+      if (!confirm('رجّع صور الموقع الأصلية (هيتم استبدال اللستة الحالية)؟')) return;
+      CFG.photos = (BASE.photos || []).map(function (x) { return JSON.parse(JSON.stringify(x)); });
+      if (V && V.releaseAll) V.releaseAll();
+      save(); paintAdminPhotos(); paintStack(); paintAlbum();
+    });
     paintAdminPhotos();
 
     $('#photoInput').addEventListener('change', function (e) {
