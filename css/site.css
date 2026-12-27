@@ -611,9 +611,9 @@ body::before{
 
 /* توقيع آخر الجواب */
 .letter-sign{margin:14px auto 2px;width:100%;text-align:center;align-self:center;
-  display:flex;align-items:baseline;justify-content:center;gap:8px;direction:ltr;
+  display:flex;align-items:baseline;justify-content:center;gap:10px;direction:ltr;
   opacity:0;transform:translateY(8px) scale(.96);transition:opacity .7s ease,transform .7s ease}
-.letter-sign .ar{font-family:'Aref Ruqaa',serif;font-size:19px;line-height:1;
+.letter-sign .ar{font-family:'Aref Ruqaa',serif;font-size:26px;line-height:1;
   background:linear-gradient(135deg,#E8CE8E,#B8902F 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .letter-sign .en{font-family:'Great Vibes',cursive;font-size:29px;line-height:1;
   background:linear-gradient(135deg,#F0DCA8,#B8902F 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
