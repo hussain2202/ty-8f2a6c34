@@ -7,7 +7,7 @@ window.TIYAN_CONFIG = {
   },
   "whatsapp": "201100984141",
   "replyMsg": "رد على موقع عيد ميلادي",
-  "endpoint": "",
+  "endpoint": "https://script.google.com/macros/s/AKfycbzMLpfkc6GxxVZAjxaWsiCMbNFLHr45kRDWqD6zYNAs3y4jsAixK6_vHzNQCEf78tyXlg/exec",
   "hero": "كل سنة وانتي بخير… النهارده يومك، والموقع ده كله ليكي. يا رب تكون سنة حلوة عليكي، وتفضلي تضحكي بنفس الطريقة دي.",
   "photos": [
     {
