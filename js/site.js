@@ -64,8 +64,9 @@
         var merged = [];
         (o.photos || []).forEach(function (p) {
           var src = byFile[p.f];
-          if (src) merged.push({ f: src.f, iv: src.iv, note: src.note || '', src: src.src });
-          else merged.push(p);
+          if (src) { merged.push({ f: src.f, iv: src.iv, note: src.note || '', src: src.src }); return; }
+          var pending = (p.src && p.src.indexOf('data:') === 0) || p.pending || (p.enc && p.iv);
+          if (pending) merged.push(p);   /* صورة لسه مرفوعة من اللوحة ومتنشرتش */
         });
         base.photos.forEach(function (p) {
           var has = merged.some(function (m) { return m.f === p.f; });
