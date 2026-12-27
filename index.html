@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1A050C">
+<meta name="robots" content="noindex,nofollow">
+<title>عيد ميلادك يا TIYAN</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<canvas id="hearts" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══════════ LOCK ══════════ -->
+<section class="lock" id="lock">
+  <div class="lock-inner">
+    <div class="seal">
+      <span class="seal-glow" aria-hidden="true"></span>
+      <svg viewBox="0 0 48 48" class="seal-ico" aria-hidden="true">
+        <path d="M15 21v-5a9 9 0 0 1 18 0v5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="10" y="21" width="28" height="21" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="24" cy="31" r="2.6" fill="currentColor"/>
+        <path d="M24 33.5v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <h1 class="lock-title">عيد ميلادك يا <span class="nm">TIYAN</span> </h1>
+    <p class="lock-sub">اكتبي تاريخ ميلادك… والباقي مفاجأة.</p>
+
+    <div class="date-row">
+      <label class="fld"><span>يوم</span><select id="fDay"></select></label>
+      <label class="fld"><span>شهر</span><select id="fMonth"></select></label>
+      <label class="fld"><span>سنة</span><select id="fYear"></select></label>
+    </div>
+
+    <p class="lock-err" id="lockErr" role="status" aria-live="polite"></p>
+
+    <button class="btn btn-primary" id="unlockBtn" type="button">افتح البوابة</button>
+    <p class="lock-foot">هدية صغيرة… مستنياكي تفتحيها</p>
+  </div>
+</section>
+
+<!-- ══════════ MAIN ══════════ -->
+<main id="main" class="main" aria-hidden="true">
+
+  <!-- 01 · welcome + slider -->
+  <section class="sec sec-welcome" id="sWelcome">
+    <div class="card card-hero rv">
+      <p class="eyebrow">HAPPY BIRTHDAY</p>
+      <h2 class="hero-name">TIYAN</h2>
+      <p class="chip" id="dateChip">29 ديسمبر 2009</p>
+      <p class="hero-line" id="heroLine">كل سنة وانتي بخير… النهارده يومك، والموقع ده كله ليكي. يا رب تكون سنة حلوة عليكي، وتفضلي تضحكي بنفس الطريقة دي.</p>
+
+      <div class="hrow" id="hrow">
+        <div class="line"></div>
+        <svg class="ecg" viewBox="0 0 320 46" preserveAspectRatio="none" aria-hidden="true">
+          <path id="ecgPath" d="" stroke-dasharray="0 999"/>
+        </svg>
+        <div class="h me" id="heartMe" role="button" tabindex="0" aria-label="اسحبي 17 لحد TIYAN">
+          <span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.2-4.5-9.4-8.4C.7 9.6 2.2 5.6 5.9 5.6c2 0 3.3 1.2 4.4 2.7 1.1-1.5 2.4-2.7 4.4-2.7 3.7 0 5.2 4 3.3 7-2.2 3.9-9.4 8.4-9.4 8.4z"/></svg><b class="num">17</b></span>
+          <span class="lbl">17</span>
+        </div>
+        <div class="h her">
+          <span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.2-4.5-9.4-8.4C.7 9.6 2.2 5.6 5.9 5.6c2 0 3.3 1.2 4.4 2.7 1.1-1.5 2.4-2.7 4.4-2.7 3.7 0 5.2 4 3.3 7-2.2 3.9-9.4 8.4-9.4 8.4z"/></svg></span>
+          <span class="lbl">TIYAN</span>
+        </div>
+      </div>
+      <p class="hint" id="slHint">اسحبي قلب 17 لحد قلب TIYAN</p>
+
+      <div class="voice-in" id="voiceIn" hidden>
+        <div class="vplayer">
+          <button class="vplay" id="vPlay" type="button" aria-label="تشغيل الرسالة الصوتية">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="wave" id="wave" aria-hidden="true"></div>
+          <span class="vtime" id="vTime">0:00</span>
+        </div>
+        <div class="vprog" aria-hidden="true"><i id="vBar"></i></div>
+        <p class="voice-empty" id="voiceEmpty" hidden>الفويس نوت لسه مكانه فاضي — أول ما يترفع من لوحة التحكم هيشتغل هنا لوحده.</p>
+        <button class="btn btn-primary btn-sm" id="voiceNext" type="button">كمّلي للصور</button>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- 02 · photos (fullscreen stack, 3ASHIK style) -->
+  <section class="sec sec-shots" id="sAlbum" hidden>
+    <div class="pass-row" id="passRow" hidden>
+      <p>الصور مقفولة بكلمة سر.</p>
+      <input type="password" id="passIn" placeholder="كلمة سر الصور" autocomplete="off">
+      <button class="btn btn-primary btn-sm" id="passGo" type="button">افتحي الصور</button>
+      <p class="pass-err" id="passErr" hidden>كلمة السر غلط.</p>
+    </div>
+    <div class="stack" id="stack"></div>
+    <div class="mnav">
+      <button class="cir" id="mprev" type="button" aria-label="الصورة اللي قبل">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>
+      </button>
+      <div class="mpill" id="mdots" aria-hidden="true"></div>
+      <button class="cir" id="mnext" type="button" aria-label="الصورة اللي بعد">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- 02b · album grid (كل الصور، عمودين متدرجين) -->
+  <section class="sec" id="sGrid" hidden>
+    <div class="album-head rv">
+      <h3 class="sec-title">ألبوم الذكريات</h3>
+      <p class="sec-sub">كل صورة ليها حكاية… دوسي عليها أو اسحبيها تتقلب وتقراي اللي وراها.</p>
+    </div>
+    <div class="album" id="album"></div>
+    <p class="album-hint">اسحبي الصورة يمين أو شمال تتقلب</p>
+  </section>
+
+  <!-- 03 · days counter (3ASHIK style) -->
+  <section class="sec" id="sSince" hidden>
+    <div class="card since-card rv">
+      <h3 class="since-head">من يوم ميلادك</h3>
+      <div class="datepill" id="sincePill">29 ديسمبر 2009</div>
+      <p class="pre-line">عشتي لحد دلوقتي</p>
+      <div class="bigdays" id="bigDays">0</div>
+      <p class="post-line">يوم في الدنيا</p>
+      <div class="boxes" id="counterBoxes">
+        <div class="bx"><b id="c-y">0</b><span>سنة</span></div>
+        <div class="bx"><b id="c-m">0</b><span>شهر</span></div>
+        <div class="bx"><b id="c-d">0</b><span>يوم</span></div>
+        <div class="bx"><b id="c-h">0</b><span>ساعة</span></div>
+        <div class="bx"><b id="c-i">0</b><span>دقيقة</span></div>
+        <div class="bx"><b id="c-s">0</b><span>ثانية</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · wish box -->
+  <section class="sec" id="sWish" hidden>
+    <div class="card rv">
+      <p class="eyebrow">WISHES</p>
+      <h3 class="sec-title">صندوق الأمنيات</h3>
+      <p class="sec-sub">اكتبي اللي نفسك فيه، وهيفضل محفوظ هنا عشان ترجعي له في أي وقت.</p>
+
+      <div class="wish-actions">
+        <button class="btn btn-ghost" id="writeWish" type="button">اكتبي أمنيتك</button>
+        <button class="btn btn-ghost" id="readWish" type="button">اقرأي أمنياتي</button>
+      </div>
+
+      <div class="wish-box" id="wishBox" hidden>
+        <textarea id="wishText" rows="3" placeholder="أمنيتي السنة دي…"></textarea>
+        <button class="btn btn-primary btn-sm" id="saveWish" type="button">احفظها</button>
+      </div>
+
+      <ul class="wish-list" id="wishList" hidden></ul>
+    </div>
+  </section>
+
+  <!-- 05 · letter (envelope) -->
+  <section class="sec" id="sLetter" hidden>
+    <div class="card rv">
+      <p class="eyebrow">A LETTER</p>
+      <h3 class="sec-title">جواب</h3>
+    </div>
+
+    <div class="card envcard rv" id="envCard" role="button" tabindex="0" aria-label="افتح الظرف">
+      <div class="envmini"><span class="seal">♥</span></div>
+      <p class="env-t">فيه حاجة جواك</p>
+      <button class="btn btn-primary btn-sm" id="openEnv" type="button">افتح الظرف</button>
+    </div>
+
+    <div class="card reply-card rv" id="replyCard">
+      <p class="eyebrow">REPLY</p>
+      <h3 class="sec-title">قولي له حاجة</h3>
+      <p class="sec-sub">اكتبي اللي في نفسك، والرد بيوصله على طول.</p>
+      <textarea id="replyText" rows="3" placeholder="اكتبي ردك هنا…"></textarea>
+      <button class="btn btn-primary btn-sm" id="sendReply" type="button">ابعت ردك</button>
+      <p class="reply-note" id="replyNote" role="status" aria-live="polite" hidden></p>
+    </div>
+  </section>
+
+  <footer class="foot" hidden>
+    <p class="foot-line">كل سنة وانتي بخير</p>
+    <p class="brand"><span class="made-by">من تصميم</span><span class="logo" id="brandLogo"><span class="n">3</span>ASHIK</span></p>
+  </footer>
+</main>
+
+<button class="music" id="musicBtn" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg>
+</button>
+
+
+<!-- ══════════ ADMIN GATE ══════════ -->
+<div class="admgate" id="admGate" hidden>
+  <div class="admgate-in">
+    <h2>لوحة التحكم</h2>
+    <p>اكتب كلمة السر الأول</p>
+    <input id="admCode" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••">
+    <button class="btn btn-primary" id="admGo" type="button">دخول</button>
+    <p class="admgate-err" id="admErr" role="status" aria-live="polite"></p>
+    <a class="admin-exit" href="./">رجوع للموقع</a>
+  </div>
+</div>
+
+<!-- ══════════ ADMIN ══════════ -->
+<section class="admin" id="admin" hidden>
+  <header class="admin-head">
+    <h1>لوحة التحكم</h1>
+    <a class="admin-exit" href="./">رجوع للموقع</a>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab is-on" data-tab="t-photos" type="button">الصور</button>
+    <button class="tab" data-tab="t-music" type="button">الموسيقى</button>
+    <button class="tab" data-tab="t-msg" type="button">الكلام</button>
+    <button class="tab" data-tab="t-replies" type="button">الردود</button>
+    <button class="tab" data-tab="t-publish" type="button">النشر</button>
+  </nav>
+
+  <div class="pane is-on" id="t-photos">
+    <p class="admin-note">ارفعي صور الألبوم. كل صورة بتتشفّر في المتصفح (AES-GCM) قبل الرفع، والريبو بياخد بلوب مشفّر بس — مفيش صورة خام.</p>
+    <div class="vault-box">
+      <label for="vaultPass">كلمة سر الصور (اختياري)</label>
+      <input type="password" id="vaultPass" placeholder="سيبه فاضي = تاريخ الميلاد بس" autocomplete="off">
+      <button class="btn btn-ghost btn-sm" id="vaultPassSave" type="button">حفظ كلمة السر</button>
+      <p class="admin-file" id="vaultState">المفتاح: تاريخ الميلاد بس</p>
+    </div>
+    <label class="drop">
+      <input type="file" id="photoInput" accept="image/*" multiple hidden>
+      <span>اختاري صور</span>
+    </label>
+    <div class="admin-grid" id="adminPhotos"></div>
+    <button class="btn btn-ghost btn-sm" id="clearPhotos" type="button">مسح كل الصور</button>
+  </div>
+
+  <div class="pane" id="t-music">
+    <p class="admin-note">الأغنية اللي بتشتغل مع زرار الموسيقى. لحد ما ترفعيها، بيشتغل صوت هادي متولّد من المتصفح.</p>
+    <label class="drop"><input type="file" id="audioInput" accept="audio/*" hidden><span>ارفعي الأغنية</span></label>
+    <p class="admin-file" id="audioName">مفيش أغنية مرفوعة</p>
+    <button class="btn btn-ghost btn-sm" id="clearAudio" type="button">مسح الأغنية</button>
+
+    <hr class="admin-hr">
+    <p class="admin-note">الفويس نوت — هو اللي بيشتغل بعد السلايدر، ولما يخلص تظهر الصور.</p>
+    <label class="drop"><input type="file" id="voiceInput" accept="audio/*" hidden><span>ارفعي الفويس نوت</span></label>
+    <p class="admin-file" id="voiceName">مفيش فويس نوت مرفوع</p>
+    <button class="btn btn-ghost btn-sm" id="clearVoice" type="button">مسح الفويس نوت</button>
+  </div>
+
+  <div class="pane" id="t-msg">
+    <p class="admin-note">نص الجواب. كل سطر بيتكتب لوحده.</p>
+    <textarea id="msgInput" rows="10" placeholder="اكتب الجواب هنا… كل سطر في سطر"></textarea>
+    <button class="btn btn-primary btn-sm" id="saveMsg" type="button">احفظ الجواب</button>
+    <p class="admin-ok" id="msgOk" hidden>اتحفظ ✓</p>
+
+    <hr class="admin-hr">
+    <p class="admin-note">سطر الترحيب في كارت أول الموقع.</p>
+    <textarea id="heroInput" rows="4"></textarea>
+    <button class="btn btn-primary btn-sm" id="saveHero" type="button">احفظ الترحيب</button>
+    <p class="admin-ok" id="heroOk" hidden>اتحفظ ✓</p>
+  </div>
+
+  <div class="pane" id="t-replies">
+    <p class="admin-note">ردود تيان بتوصلك على واتساب على رقمك. لو ضفتي لينك Apps Script هنا، الردود بتتسجل كمان وبتظهر في اللستة تحت.</p>
+    <div class="replies-list" id="repliesList"><p class="admin-note">مفيش ردود مسجلة لسه.</p></div>
+    <button class="btn btn-ghost btn-sm" id="loadReplies" type="button">حدّث الردود</button>
+
+    <hr class="admin-hr">
+    <p class="admin-note">لينك الردود (Google Apps Script Web App) — اختياري.</p>
+    <input type="text" id="endpointInput" class="admin-input" placeholder="https://script.google.com/macros/s/.../exec">
+    <button class="btn btn-primary btn-sm" id="saveEndpoint" type="button">احفظ اللينك</button>
+    <p class="admin-ok" id="endpointOk" hidden>اتحفظ ✓</p>
+  </div>
+
+  <div class="pane" id="t-publish">
+    <p class="admin-note">عشان أي تعديل يظهر لكل الناس، لازم ينشر على جيت هاب. التوكن بيتحفظ على الجهاز ده بس.</p>
+    <label class="fld fld-wide"><span>GitHub token</span><input type="password" id="ghToken" class="admin-input" placeholder="ghp_…"></label>
+    <div class="date-row">
+      <label class="fld"><span>الحساب</span><input type="text" id="ghOwner" class="admin-input" value="hussain2202"></label>
+      <label class="fld"><span>الريبو</span><input type="text" id="ghRepo" class="admin-input" value="ty-8f2a6c34"></label>
+      <label class="fld"><span>البرانش</span><input type="text" id="ghBranch" class="admin-input" value="main"></label>
+    </div>
+    <button class="btn btn-primary" id="publish" type="button">انشر الموقع</button>
+    <p class="pub-status" id="pubStatus" role="status" aria-live="polite"></p>
+    <p class="admin-note" id="siteLink"></p>
+  </div>
+</section>
+
+
+<!-- ══════════ ENVELOPE OVERLAY ══════════ -->
+<div id="envOv" aria-hidden="true">
+  <div class="envload">
+    <span class="hp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.2-4.5-9.4-8.4C.7 9.6 2.2 5.6 5.9 5.6c2 0 3.3 1.2 4.4 2.7 1.1-1.5 2.4-2.7 4.4-2.7 3.7 0 5.2 4 3.3 7-2.2 3.9-9.4 8.4-9.4 8.4z"/></svg></span>
+    <div class="t">بتفتح…</div>
+  </div>
+  <button class="envclose" id="envClose" type="button" aria-label="اقفل الظرف">×</button>
+  <div class="envstage">
+    <div class="envelope">
+      <div class="flap"></div>
+      <div class="sig">إلى تيان</div>
+    </div>
+    <div class="letter">
+      <span class="seal">♥</span>
+      <p id="letterText"></p>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="js/vault.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
