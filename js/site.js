@@ -58,22 +58,21 @@
       if (o.hero) base.hero = o.hero;
       if (o.endpoint != null) base.endpoint = o.endpoint;
       /* لو الموقع اتنشر بصور/كابشنز أحدث: ناخد كلام الصور الجديد وترتيبها بالملفات */
-      if (base.contentV && o.contentV !== base.contentV && Array.isArray(base.photos) && base.photos.length) {
+      if (BASE.contentV && o.contentV !== BASE.contentV && BASE.photos.length) {
         var byFile = {};
-        base.photos.forEach(function (p) { if (p.f) byFile[p.f] = p; });
+        BASE.photos.forEach(function (p) { if (p.f) byFile[p.f] = p; });
         var merged = [];
-        (o.photos || []).forEach(function (p) {
-          var src = byFile[p.f];
-          if (src) { merged.push({ f: src.f, iv: src.iv, note: src.note || '', src: src.src }); return; }
+        (o.photos ? normPhotos(o.photos) : []).forEach(function (p) {
+          var src = p.f ? byFile[p.f] : null;
+          if (src) { merged.push({ f: src.f, iv: src.iv, note: src.note || '', src: src.src || '' }); return; }
           var pending = (p.src && p.src.indexOf('data:') === 0) || p.pending || (p.enc && p.iv);
-          if (pending) merged.push(p);   /* صورة لسه مرفوعة من اللوحة ومتنشرتش */
+          if (pending) merged.push(p);   /* صورة اترفعت من اللوحة ولسه متنشرتش */
         });
-        base.photos.forEach(function (p) {
+        BASE.photos.forEach(function (p) {
           var has = merged.some(function (m) { return m.f === p.f; });
-          if (!has) merged.push(p);
+          if (!has) merged.push({ f: p.f, iv: p.iv, note: p.note || '', src: p.src || '' });
         });
         base.photos = merged;
-        base.contentV = base.contentV;
       }
       return base;
     } catch (e) { return base; }
