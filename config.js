@@ -64,7 +64,8 @@ window.TIYAN_CONFIG = {
   "voice": "audio/voice.mp3",
   "song": "",
   "songs": [
-    {"f": "audio/song1.mp3", "title": "كل سنة", "artist": "محمود العسيلي"}
+    {"f": "audio/song1.mp3", "title": "كل سنة", "artist": "محمود العسيلي"},
+    {"f": "audio/song2.mp3", "title": "لما حبيبتي هتكبر", "artist": "أحمد حلمي"}
   ],
   "msg": [
     "كل سنة وانتي طيبة يا نور عيني 👑🏡",
