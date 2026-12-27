@@ -612,7 +612,7 @@
     var el = $('#letterText');
     if (!el) return;
     var full = (CFG.msg || []).join('\n');
-    var per = full.length > 400 ? 11 : 16;   /* حرف حرف — أهدى شوية من الأول */
+    var per = full.length > 400 ? 10 : 16;   /* حرف حرف — أهدى شوية من الأول */
     var i = 0, acc = '';
     el.textContent = '';
     function step() {

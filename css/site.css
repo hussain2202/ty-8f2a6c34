@@ -610,8 +610,11 @@ body::before{
 .album-hint{margin:18px 0 0;text-align:center;font-size:12px;color:var(--ink-3)}
 
 /* توقيع آخر الجواب */
-.letter-sign{margin-top:10px;align-self:flex-end;font-family:'Cairo',sans-serif;font-size:12px;color:var(--gold);
-  display:flex;align-items:baseline;gap:5px;direction:ltr;letter-spacing:.06em;
-  opacity:0;transform:translateY(6px);transition:opacity .6s ease,transform .6s ease}
-.letter-sign .n{font-family:var(--disp);font-weight:600;font-size:15px;color:var(--gold-2);letter-spacing:0}
+.letter-sign{margin:14px auto 2px;width:100%;text-align:center;align-self:center;
+  display:flex;align-items:baseline;justify-content:center;gap:8px;direction:ltr;
+  opacity:0;transform:translateY(8px) scale(.96);transition:opacity .7s ease,transform .7s ease}
+.letter-sign .ar{font-family:'Aref Ruqaa',serif;font-size:19px;line-height:1;
+  background:linear-gradient(135deg,#E8CE8E,#B8902F 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.letter-sign .en{font-family:'Great Vibes',cursive;font-size:29px;line-height:1;
+  background:linear-gradient(135deg,#F0DCA8,#B8902F 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 #envOv.signed .letter-sign{opacity:1;transform:none}
