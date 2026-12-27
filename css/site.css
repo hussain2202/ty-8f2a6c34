@@ -450,7 +450,7 @@ body::before{
 }
 .sec-shots .stack .ph .face{border-radius:0}
 .sec-shots .stack .ph .face.front{border:0;background:#2A0014}
-.sec-shots .stack .ph .face.front img{width:100%;height:100%;object-fit:cover}
+.sec-shots .stack .ph .face.front img{width:100%;height:100%;object-fit:contain;background:#1B0309}
 .sec-shots .ph-in{transition:transform .85s cubic-bezier(.3,.9,.3,1)}
 .sec-shots .stack .ph .face.back{
   background:#F4E7D2;border:0;display:grid;place-items:center;align-content:center;
