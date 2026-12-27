@@ -651,7 +651,7 @@
   /* ── hearts canvas ── */
   (function hearts() {
     var cv = $('#hearts'); if (!cv) return;
-    var ctx = cv.getContext('2d'), W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var ctx = cv.getContext('2d'), W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 1.5);
     var ps = [];
     function size() {
       W = cv.clientWidth; H = cv.clientHeight;
@@ -682,21 +682,23 @@
       ctx.bezierCurveTo(3, -2, 0, 1, 0, 4);
       ctx.closePath(); ctx.fill(); ctx.restore();
     }
+    var last = 0;
     function frame(t) {
+      requestAnimationFrame(frame);
+      if (document.hidden) return;
+      if (t - last < 33) return;   /* ~30fps بدل 60 */
+      last = t;
       ctx.clearRect(0, 0, W, H);
       ps.forEach(function (p) {
         p.y -= p.v;
         p.x += Math.sin(t / 2200 + p.ph) * p.sw * 0.35;
         if (p.y < -30) Object.assign(p, make(false));
         ctx.fillStyle = 'rgba(' + p.hue + ',' + p.a + ')';
-        ctx.shadowColor = 'rgba(' + p.hue + ',.55)';
-        ctx.shadowBlur = 14;
         heart(p.x, p.y, p.s, Math.sin(t / 2600 + p.ph) * 0.16);
       });
-      requestAnimationFrame(frame);
     }
     size();
-    for (var i = 0; i < 16; i++) ps.push(make(true));
+    for (var i = 0; i < 10; i++) ps.push(make(true));
     window.addEventListener('resize', size);
     requestAnimationFrame(frame);
   })();
