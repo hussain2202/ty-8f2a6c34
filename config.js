@@ -11,49 +11,54 @@ window.TIYAN_CONFIG = {
   "hero": "كل سنة وانتي بخير… النهارده يومك، والموقع ده كله ليكي. يا رب تكون سنة حلوة عليكي، وتفضلي تضحكي بنفس الطريقة دي.",
   "photos": [
     {
-      "f": "img/d/4d9c6f5f2e39498f6fd03dbf.bin",
-      "iv": "xb+4snVp2KEPYWDC",
-      "note": "صورة مؤقتة — تدرج نبيتي ونجوم."
+      "f": "img/d/ad1e990dc4798fc54bbc57e0.bin",
+      "iv": "McBfpUrj3A6Q19O0",
+      "note": "أول صورة في الألبوم… ومكانها محفوظ."
     },
     {
-      "f": "img/d/b5236d80f0b3a67cc81503e0.bin",
-      "iv": "mtx0uVWHUAq5kXag",
-      "note": "صورة مؤقتة — دواير دهبي على نبيتي."
+      "f": "img/d/c12484b4db0ac285f30bdc1b.bin",
+      "iv": "Op8GEnC7h6rPL+Hh",
+      "note": "ضحكتك هنا أحلى من أي صورة تانية."
     },
     {
-      "f": "img/d/092379f3a89e57505ab2f5b8.bin",
-      "iv": "edaucSkcjUhQnAZf",
-      "note": "صورة مؤقتة — خطوط دهبي مايلة."
+      "f": "img/d/65c9204102213d94786beda8.bin",
+      "iv": "6dO9peC6Eev4WOCQ",
+      "note": "يومها كنتي مبسوطة… وده أحلى حاجة في الدنيا."
     },
     {
-      "f": "img/d/d3b6cedbfbb37de8089184f8.bin",
-      "iv": "4j05y9OgUbkfQbRx",
-      "note": "صورة مؤقتة — لون نبيتي ونجوم صغيرة."
+      "f": "img/d/b8b2fe5b2afed655d65a9a08.bin",
+      "iv": "Xc3u4A4dN8BRKRfd",
+      "note": "صورة بسيطة، بس ليها حكاية."
     },
     {
-      "f": "img/d/d5aaca8da5e2f1f38b1601c8.bin",
-      "iv": "3BAl9+5EYJy4JrMV",
-      "note": "صورة مؤقتة — قصاصات دهبي."
+      "f": "img/d/6f86abed58d00e4b8a7ce159.bin",
+      "iv": "jQvRu+vLh7AK1wz8",
+      "note": "لحظة صغيرة، بس بتفضل في الدماغ."
     },
     {
-      "f": "img/d/d65b1e8bdfcf910e92026b06.bin",
-      "iv": "+AAakzfy8T3+m38R",
-      "note": "صورة مؤقتة — إضاءة نبيتي غامقة."
+      "f": "img/d/4adae767e78703759ebbd0c2.bin",
+      "iv": "r9WwI/Q6+I0cU1i5",
+      "note": "هنا كان في هزار كتير… فاكرة؟"
     },
     {
-      "f": "img/d/dbb44bc5316dbe578fef97b9.bin",
-      "iv": "SqG11LJnq/yAWSa0",
-      "note": "صورة مؤقتة — أضواء وبوكيه."
+      "f": "img/d/4f3aaa142bf46649b754a384.bin",
+      "iv": "3X2hta8/Piy//ZBM",
+      "note": "الصورة دي تستاهل برواز."
     },
     {
-      "f": "img/d/499709e749efb842cc714a4f.bin",
-      "iv": "I+dfrdZSZ6bLUWhq",
-      "note": "صورة مؤقتة — دواير ونجوم."
+      "f": "img/d/fedcadfb4ad4028848a97084.bin",
+      "iv": "QMh6jHaRse7/eoIL",
+      "note": "من أحلى الصور اللي عندي."
     },
     {
-      "f": "img/d/8d41bf11b59f4c81a54ea149.bin",
-      "iv": "yrR3Wr9YyZ0oWXWv",
-      "note": "صورة مؤقتة — خطوط وأضواء."
+      "f": "img/d/ca54a348664387b85ed4f8af.bin",
+      "iv": "WiczHwhBmGXIJivb",
+      "note": "مكان في الألبوم… ومكانته محفوظة."
+    },
+    {
+      "f": "img/d/e45b6e366dcee2dc83a3722c.bin",
+      "iv": "3nIV9lBfX5repfbK",
+      "note": "آخر صورة… بس مش آخر ذكرى."
     }
   ],
   "voice": "audio/voice.mp3",
@@ -74,7 +79,7 @@ window.TIYAN_CONFIG = {
     "ملامحك بتكبر في قلبي قبل ما تكبر في العمر، وروحك بتفضل أصغر وأحلى واحدة شفتها. ربنا ما يحرمني من نورك ولا من صوتك ولا من وجودك."
   ],
   "vault": {
-    "salt": "W+0GDp8VSyAbQoYB/lNH7Q==",
+    "salt": "gLmfxs/buhl4dQuxEFviKw==",
     "iter": 250000,
     "verifier": ""
   }
