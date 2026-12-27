@@ -582,24 +582,56 @@
   (function () {
     var btn = $('#sendReply');
     if (!btn) return;
+    var box = $('#replyText'), noteEl = $('#replyNote');
+    var waLink = $('#waReply');
+    if (waLink) waLink.href = 'https://wa.me/' + CFG.whatsapp;
+
+    function say(msg, bad) {
+      if (!noteEl) return;
+      noteEl.hidden = false;
+      noteEl.textContent = msg;
+      noteEl.style.color = bad ? '#E9A6A6' : '';
+    }
+
     btn.addEventListener('click', function () {
-      var box = $('#replyText'), note = $('#replyNote');
+      if (btn.disabled) return;
       var t = (box && box.value || '').trim();
-      if (!t) { if (note) { note.hidden = false; note.textContent = 'اكتبي حاجة الأول.'; } return; }
-      if (CFG.endpoint) {
-        try {
-          fetch(CFG.endpoint, {
-            method: 'POST', cache: 'no-store',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'reply', text: t, ts: new Date().toISOString(), page: location.href })
-          }).catch(function () {});
-        } catch (e) {}
+      if (!t) { say('اكتبي حاجة الأول.', true); return; }
+      if (!CFG.endpoint) { say('الإرسال مش متظبط دلوقتي. جرّبي تبعتيها على واتساب من اللينك تحت.', true); return; }
+
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'بيتبعت…';
+      say('بيتبعت…');
+
+      function finish(ok, why) {
+        btn.disabled = false; btn.textContent = label;
+        if (ok) { say('وصل ✓ شكرًا ليكي.'); if (box) box.value = ''; }
+        else { say('مقدرتش أبعت دلوقتي' + (why ? ' (' + why + ')' : '') + '. جرّبي تاني، أو ابعتيها على واتساب.', true); }
       }
-      var pre = (CFG.replyMsg ? CFG.replyMsg + '\n' : '') + t;
-      var url = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(pre);
-      window.open(url, '_blank');
-      if (note) { note.hidden = false; note.textContent = 'فتحنا واتساب… ابعتي الرسالة وهتوصله على طول.'; }
-      if (box) box.value = '';
+
+      var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+      var opts = {
+        method: 'POST', cache: 'no-store', redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'reply', text: t, ts: new Date().toISOString(), page: location.href })
+      };
+      if (ctl) opts.signal = ctl.signal;
+
+      Promise.resolve()
+        .then(function () { return fetch(CFG.endpoint, opts); })
+        .then(function (r) { return r.text().then(function (txt) { return { ok: r.ok, txt: txt }; }); })
+        .then(function (res) {
+          clearTimeout(timer);
+          var good = false;
+          try { var d = JSON.parse(res.txt); good = !!(d && (d.ok === true || d.status === 'ok' || d.result === 'ok')); }
+          catch (e) { good = res.ok; }
+          finish(good, good ? '' : 'رد غير متوقع');
+        })
+        .catch(function (err) {
+          clearTimeout(timer);
+          finish(false, err && err.name === 'AbortError' ? 'الشبكة بطيئة' : 'الشبكة');
+        });
     });
   })();
 
