@@ -571,7 +571,7 @@ body::before{
 #envOv.opened .letter{transform:translate(-50%,-24px) rotate(-1.5deg);opacity:1}
 .letter .seal{width:26px;height:26px;border-radius:50%;background:var(--gold);display:grid;place-items:center;
   font-size:12px;color:#3D0020}
-.letter p{margin:0;width:100%;box-sizing:border-box;font-family:var(--ar);font-size:12.2px;line-height:1.5;color:#5a0a30;
+.letter p{margin:0;width:100%;box-sizing:border-box;font-family:var(--ar),"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","EmojiOne Color","Android Emoji",sans-serif;font-size:12.2px;line-height:1.5;color:#5a0a30;
   min-height:90px;white-space:pre-line;max-height:64vh;overflow-y:auto;scrollbar-width:none;
   text-align:right;direction:rtl;overflow-wrap:break-word;word-break:normal;hyphens:none;text-wrap:pretty}
 .letter p::-webkit-scrollbar{display:none}
