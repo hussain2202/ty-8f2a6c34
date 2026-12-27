@@ -1318,6 +1318,7 @@
     },
     click: function (sel) { var el = $(sel); if (el) el.click(); },
     typeLetter: typeLetter,
+    skipSong: function () { if (audioEl) audioEl.dispatchEvent(new Event('ended')); },
     nowPlaying: function () {
       return audioEl ? { src: audioEl.currentSrc || audioEl.src, paused: audioEl.paused, idx: songIdx, count: songList.length } : null;
     },
