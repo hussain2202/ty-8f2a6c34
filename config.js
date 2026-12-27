@@ -69,6 +69,16 @@ window.TIYAN_CONFIG = {
       "f": "img/d/8a13dce243479cd01b638da0.bin",
       "iv": "Rj8+fS/t9bzeYvce",
       "note": "دي من الصور اللي بحب أرجع لها كل شوية."
+    },
+    {
+      "f": "img/d/f06a6b2627ad1a3ef5454785.bin",
+      "iv": "k/4wqZxWHNjbOxiK",
+      "note": "قهوة وشمس… اليوم بدأ صح."
+    },
+    {
+      "f": "img/d/cb22a3211dd5629e6cd02f83.bin",
+      "iv": "QfmX4WyEdX/z+k2F",
+      "note": "النور واقع على وشك حلو أوي في اللقطة دي."
     }
   ],
   "voice": "audio/voice.mp3",
