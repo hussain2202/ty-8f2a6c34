@@ -874,10 +874,30 @@
           }
         }
         var flds = document.createElement('div'); flds.className = 'fields';
+        var posRow = document.createElement('div'); posRow.className = 'pos-row';
+        var posLbl = document.createElement('span'); posLbl.textContent = 'رقمها:';
+        var pos = document.createElement('input');
+        pos.type = 'number'; pos.min = '1'; pos.max = String(CFG.photos.length); pos.step = '1';
+        pos.className = 'posin'; pos.value = String(i + 1);
+        pos.addEventListener('change', function () {
+          var at = CFG.photos.indexOf(p);
+          if (at < 0) return;
+          var want = parseInt(pos.value, 10);
+          if (!want || want < 1) want = 1;
+          if (want > CFG.photos.length) want = CFG.photos.length;
+          want = want - 1;
+          if (want === at) { pos.value = String(at + 1); return; }
+          CFG.photos.splice(at, 1);
+          CFG.photos.splice(want, 0, p);
+          if (V && V.releaseAll) V.releaseAll();
+          save(); paintAdminPhotos(); paintStack(); paintAlbum();
+        });
+        posRow.appendChild(posLbl); posRow.appendChild(pos);
         var inp = document.createElement('input');
         inp.type = 'text'; inp.placeholder = 'الكلام اللي على ضهر الصورة…';
         inp.value = p.note || '';
         inp.addEventListener('input', function () { CFG.photos[i].note = inp.value; save(); });
+        flds.appendChild(posRow);
         flds.appendChild(inp);
         var up = document.createElement('button'); up.type = 'button'; up.className = 'mini'; up.textContent = '↑';
         up.addEventListener('click', function () {

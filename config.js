@@ -11,74 +11,79 @@ window.TIYAN_CONFIG = {
   "hero": "كل سنة وانتي بخير… النهارده يومك، والموقع ده كله ليكي. يا رب تكون سنة حلوة عليكي، وتفضلي تضحكي بنفس الطريقة دي.",
   "photos": [
     {
-      "f": "img/d/bc00ec2eefde750e5098f848.bin",
-      "iv": "IQAvWTfrzUEAWxUz",
-      "note": "ضحكتك هنا أحلى من كل حاجة حواليكي."
-    },
-    {
-      "f": "img/d/9b2c4205e736177983f49447.bin",
-      "iv": "wiLW8BnXvZoYi49y",
-      "note": "اللون ده لابسك صح — سيبه عليكي كتير."
-    },
-    {
-      "f": "img/d/1505bdfeaeef6647b96bb020.bin",
-      "iv": "VykUPw6AiUEDLQp9",
-      "note": "لقطة من غير ترتيب، وطلعت أحلى من أي صورة مرتبة."
-    },
-    {
-      "f": "img/d/ecef9bacbd522b7078cbd34b.bin",
-      "iv": "rC97zm0kb/RgC/xy",
-      "note": "الشمس كانت معاكي في اللقطة دي."
-    },
-    {
-      "f": "img/d/33d2397173062bbc62123e3b.bin",
-      "iv": "sn5a+mM8h/Pwzq5n",
-      "note": "بحب الصور اللي بتضحكي فيها من غير ما تاخدي بالك."
-    },
-    {
-      "f": "img/d/f498f60f0d47d89a46da45ad.bin",
-      "iv": "rcFvFx3COoqmdIGS",
-      "note": "ستايلك هنا هادي وجميل… زي شخصيتك بالظبط."
-    },
-    {
-      "f": "img/d/223cb12b20254d3b0faf6e98.bin",
-      "iv": "nHvEUqIZWKqOpE+P",
-      "note": "المكان جميل، بس اللقطة هي اللي خدت العين."
-    },
-    {
-      "f": "img/d/7cbbb86dc3848c792e6ed3c1.bin",
-      "iv": "EE06wtWpWlJol9Oc",
-      "note": "الصورة دي شكلها من فيلم، مش من يوم عادي."
-    },
-    {
-      "f": "img/d/2e72cb55db2885426d3b40e2.bin",
-      "iv": "evL/D+Coy/OF6/CT",
-      "note": "حتى وانتِ سرحانة، الصورة بتطلع حلوة."
-    },
-    {
-      "f": "img/d/ed8276faa5a55071de639d95.bin",
-      "iv": "lNbJ2/zfFiKkVMZZ",
-      "note": "يوم طويل، بس الوشوش الحلوة مش بتتعب."
-    },
-    {
-      "f": "img/d/abe1f65cadbbba663c6c9bdb.bin",
-      "iv": "35wz8E3P3gqqH8Qd",
-      "note": "الهدوء اللي في اللقطة دي أحلى حاجة فيها."
-    },
-    {
-      "f": "img/d/8a13dce243479cd01b638da0.bin",
-      "iv": "Rj8+fS/t9bzeYvce",
-      "note": "دي من الصور اللي بحب أرجع لها كل شوية."
-    },
-    {
-      "f": "img/d/f06a6b2627ad1a3ef5454785.bin",
-      "iv": "k/4wqZxWHNjbOxiK",
+      "f": "img/d/3f3ff7791457d6a1f11a2a40.bin",
+      "iv": "r5S7JcflYssf8ylm",
       "note": "قهوة وشمس… اليوم بدأ صح."
     },
     {
-      "f": "img/d/cb22a3211dd5629e6cd02f83.bin",
-      "iv": "QfmX4WyEdX/z+k2F",
+      "f": "img/d/4efbddae8519ebd872b4a9c8.bin",
+      "iv": "qOLfmAINZItaMMfO",
       "note": "النور واقع على وشك حلو أوي في اللقطة دي."
+    },
+    {
+      "f": "img/d/1f122fbb24a38b0c188d9cad.bin",
+      "iv": "4Yje9iyXWPBFYA/q",
+      "note": "اللقطة دي فيها شقاوة… وبتضحّك."
+    },
+    {
+      "f": "img/d/86e3df48d1ab5b6aabf0f7aa.bin",
+      "iv": "wM6of0TM1/kARjHh",
+      "note": "ضحكتك هنا أحلى من كل حاجة حواليكي."
+    },
+    {
+      "f": "img/d/5ef0fb8f12c4a3052903213d.bin",
+      "iv": "uOOxZc5AMoK+GSVh",
+      "note": "اللون ده لابسك صح — سيبه عليكي كتير."
+    },
+    {
+      "f": "img/d/ba9a9826b413b18ca03b3b00.bin",
+      "iv": "eSF3P8sS0IDn0ZDE",
+      "note": "لقطة من غير ترتيب، وطلعت أحلى من أي صورة مرتبة."
+    },
+    {
+      "f": "img/d/ce1ab04a564258df956bd418.bin",
+      "iv": "pX0EL3FC8GKPC6Fm",
+      "note": "الشمس كانت معاكي في اللقطة دي."
+    },
+    {
+      "f": "img/d/4d512b7e4185074d27d14d5d.bin",
+      "iv": "PDVQMzooqxbZ4dJi",
+      "note": "بحب الصور اللي بتضحكي فيها من غير ما تاخدي بالك."
+    },
+    {
+      "f": "img/d/46588d112e98010bcf80562f.bin",
+      "iv": "4arB/+rfuRZl+LxC",
+      "note": "ستايلك هنا هادي وجميل… زي شخصيتك بالظبط."
+    },
+    {
+      "f": "img/d/528fd2ae6480b7f5bf724cde.bin",
+      "iv": "kXoosnF588kafCqj",
+      "note": "المكان جميل، بس اللقطة هي اللي خدت العين."
+    },
+    {
+      "f": "img/d/ff908e7bd36f76eb99f779f5.bin",
+      "iv": "D0o0y3H1DtJLEuzA",
+      "note": "الصورة دي شكلها من فيلم، مش من يوم عادي."
+    },
+    {
+      "f": "img/d/cb26b5ac97162a80e4b17e40.bin",
+      "iv": "Y3Iw44ZKAUpJ6JJU",
+      "note": "حتى وانتِ سرحانة، الصورة بتطلع حلوة."
+    },
+    {
+      "f": "img/d/867fb0b5befc07a6e6d51d49.bin",
+      "iv": "e1ZyJV+e0/MH/6rh",
+      "note": "يوم طويل، بس الوشوش الحلوة مش بتتعب."
+    },
+    {
+      "f": "img/d/d49b3b9ed0955cc9673b5956.bin",
+      "iv": "62PbUrFjpFdotbbX",
+      "note": "الهدوء اللي في اللقطة دي أحلى حاجة فيها."
+    },
+    {
+      "f": "img/d/552df65212ad8da04ffadb5e.bin",
+      "iv": "676FYEDWAHWtOR05",
+      "note": "دي من الصور اللي بحب أرجع لها كل شوية."
     }
   ],
   "voice": "audio/voice.mp3",
