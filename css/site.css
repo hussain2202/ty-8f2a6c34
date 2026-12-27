@@ -571,7 +571,7 @@ body::before{
 #envOv.opened .letter{transform:translate(-50%,-24px) rotate(-1.5deg);opacity:1}
 .letter .seal{width:26px;height:26px;border-radius:50%;background:var(--gold);display:grid;place-items:center;
   font-size:12px;color:#3D0020}
-.letter p{margin:0;font-family:var(--ar);font-size:12.5px;line-height:1.78;color:#5a0a30;
+.letter p{margin:0;font-family:var(--ar);font-size:10.6px;line-height:1.58;color:#5a0a30;
   min-height:90px;white-space:pre-line;max-height:56vh;overflow-y:auto;scrollbar-width:none}
 .letter p::-webkit-scrollbar{display:none}
 .letter .sig{font-family:var(--ar);font-size:14px;color:#7d1240;opacity:0;transition:opacity .5s}
@@ -610,43 +610,3 @@ body::before{
 .album .ph .face.back .bk-txt{font-family:var(--ar);font-size:12.5px;line-height:1.85;color:var(--gold-2);margin:0}
 .album .ph .flip-hint{width:22px;height:22px;opacity:.55}
 .album-hint{margin:18px 0 0;text-align:center;font-size:12px;color:var(--ink-3)}
-
-/* ══════════ letter (نص طويل) — يفتح كامل من غير قص ══════════ */
-#envOv.opened{display:block;overflow-y:auto;padding:54px 14px 34px}
-#envOv.opened .envstage{display:block;width:100%;height:auto;min-height:0}
-#envOv.opened .envelope{margin:0 auto;transform:scale(.9);transform-origin:top center}
-#envOv.opened .letter{position:relative;left:auto;top:auto;transform:rotate(-.6deg);opacity:1;
-  width:min(92vw,368px);max-height:none;min-height:0;margin:-22px auto 0;padding:22px 16px 24px}
-#envOv.opened .letter p{max-height:none;overflow:visible;font-size:11.8px;line-height:1.72;text-align:right}
-#envOv.opened .envclose{position:fixed;top:14px;right:14px;z-index:95}
-#envOv.opened .letter .seal{margin-bottom:2px}
-
-/* ══════════ encrypted photos ══════════ */
-.ph .face.front img.is-enc{opacity:0}
-.ph .face.front:has(img.is-enc){background:linear-gradient(110deg,#2A0014 20%,#4a0a26 40%,#2A0014 60%);
-  background-size:200% 100%;animation:shimmer 1.4s linear infinite}
-@keyframes shimmer{0%{background-position:120% 0}100%{background-position:-20% 0}}
-.pass-row{position:relative;z-index:70;margin:14px auto 0;max-width:340px;padding:16px 16px 18px;border-radius:16px;
-  background:rgba(20,0,10,.55);border:1px solid rgba(217,179,106,.3);text-align:center}
-.pass-row p{margin:0 0 10px;font-family:var(--ar);font-size:13px;color:var(--ink-2)}
-.pass-row input{width:100%;margin:0 0 10px;padding:11px 12px;border-radius:10px;border:1px solid rgba(217,179,106,.3);
-  background:rgba(0,0,0,.35);color:#fff;font-family:var(--ar);font-size:14px;text-align:center}
-.pass-row .pass-err{color:#ffb4b4;font-size:12px;margin:8px 0 0}
-.vault-box{margin:12px 0 16px;padding:14px;border-radius:14px;background:rgba(20,0,10,.4);border:1px solid rgba(217,179,106,.22)}
-.vault-box label{display:block;font-family:var(--ar);font-size:13px;color:var(--ink-2);margin:0 0 8px}
-.vault-box input{width:100%;margin:0 0 10px;padding:11px 12px;border-radius:10px;border:1px solid rgba(217,179,106,.3);
-  background:rgba(0,0,0,.3);color:#fff;font-family:var(--ar);font-size:14px}
-
-/* ══════════ admin / forms: dark scheme, readable ══════════ */
-:root{color-scheme:dark}
-.admin input,.admin select,.admin textarea,.pass-row input,#admGate input{
-  background:#20070E !important;color:#F7E9DE !important;border:1px solid rgba(217,179,106,.35);
-  border-radius:10px;-webkit-text-fill-color:#F7E9DE;caret-color:#F0DCA8;
-}
-.admin input::placeholder,.pass-row input::placeholder,#admGate input::placeholder{color:rgba(247,233,222,.42);-webkit-text-fill-color:rgba(247,233,222,.42)}
-.admin select option{background:#20070E;color:#F7E9DE}
-.admin input:-webkit-autofill,.admin input:-webkit-autofill:focus{
-  -webkit-box-shadow:0 0 0 1000px #20070E inset;-webkit-text-fill-color:#F7E9DE}
-.arow .thumb.is-lock{display:grid;place-items:center;background:linear-gradient(160deg,#4a0a26,#2A0014);border-color:rgba(217,179,106,.4)}
-.arow .thumb.is-lock svg{width:18px;height:18px;fill:#D9B36A;opacity:.85}
-.admin .fld select{width:100%;padding:10px 11px;font-family:var(--ar);font-size:14px;outline:none}
